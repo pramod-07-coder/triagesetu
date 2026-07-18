@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageSetu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>TriageSetu</h1>
+    <p class="subtitle">AI-assisted symptom triage for community health workers · works even on slow connections</p>
+  </header>
+  <main class="container">
+    <form id="triage-form">
+      <label for="age">Patient Age</label>
+      <input type="number" id="age" name="age" min="0" max="120" required placeholder="e.g. 45">
+      <label for="sex">Sex</label>
+      <select id="sex" name="sex" required>
+        <option value="">Select</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+        <option value="Other">Other</option>
+      </select>
+      <label for="symptoms">Symptoms (describe in your own words)</label>
+      <textarea id="symptoms" name="symptoms_text" rows="4" required
+        placeholder="e.g. High fever since 2 days, body pain, feels very weak"></textarea>
+
+      <label for="duration">Duration (optional)</label>
+      <input type="text" id="duration" name="duration" placeholder="e.g. 2 days">
+
+      <label for="vitals">Known Vitals (optional)</label>
+      <input type="text" id="vitals" name="vitals" placeholder="e.g. temp 102F, pulse 110">
+
+      <button type="submit" id="submit-btn">Check Triage Level</button>
+    </form>
+
+    <div id="result" class="result-box hidden">
+      <div id="level-badge" class="level-badge"></div>
+      <span id="confidence-tag" class="confidence-tag"></span>
+      <p id="red-flags" class="red-flags hidden"></p>
+
+      <div id="follow-up-box" class="followup-box hidden">
+        <h3> Claude needs a bit more info</h3>
+        <ul id="follow-up-list"></ul>
+        <p class="followup-hint">Add the answers to the symptoms box above and re-check.</p>
+      </div>
+
+      <h3>Key Symptoms Identified</h3>
+      <p id="key-symptoms"></p>
+
+      <h3>Conditions Considered</h3>
+      <ul id="differentials"></ul>
+
+      <h3>Reasoning</h3>
+      <p id="reasoning"></p>
+      <h3>Recommended Action</h3>
+      <p id="action"></p>
+      <p class="source" id="source"></p>
+    </div>
+
+    <div id="loading" class="hidden">Analyzing symptoms…</div>
+    <div id="error" class="hidden error-box"></div>
+  </main>
+
+  <footer class="app-footer">
+    <p> This tool supports — but does not replace — professional medical judgment.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
